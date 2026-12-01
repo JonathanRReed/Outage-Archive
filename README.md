@@ -29,7 +29,7 @@ The stack uses Astro 7, MDX, Lightning CSS, and Astro's Sharp image pipeline. Th
 
 ## Edit content
 
-Homepage headlines, incidents, methodology, and archive material live in `src/content/pages/index.md`. Edit these structured blocks rather than component logic.
+Homepage headlines and archive material live in `src/content/pages/index.md`, methodology lives in `src/content/pages/about.md`, and incident records live in `src/data/atlasIncidents.ts` and `src/data/atlasEnrichment.ts`. Edit these structured blocks rather than component logic.
 
 | Path                                        | Contents                                                     |
 | ------------------------------------------- | ------------------------------------------------------------ |
@@ -44,7 +44,7 @@ Homepage headlines, incidents, methodology, and archive material live in `src/co
 | `public/robots.txt`                         | Crawler policy                                               |
 | `astro.config.mjs`                          | Site URL, sitemap, aliases, and build settings               |
 
-Each section has an Astro component plus `<section>.cloudcannon.inputs.yml` and `<section>.cloudcannon.structure-value.yml` files. CloudCannon's initial settings use `npm ci`, `npm run build`, and `dist/`; its existing postbuild hook runs Pagefind. This repository does not contain a deployment workflow.
+Most sections have an Astro component plus `<section>.cloudcannon.inputs.yml` and `<section>.cloudcannon.structure-value.yml` files. CloudCannon's initial settings use `npm ci`, `npm run build`, and `dist/`; its existing postbuild hook runs Pagefind. This repository does not contain a deployment workflow.
 
 ## Deploy or reuse
 
@@ -52,7 +52,7 @@ The existing hosted CloudCannon build configuration is in `.cloudcannon/initial-
 
 Set `PUBLIC_SITE_URL` to the production origin. Outside development, the Astro configuration falls back to `https://outage-archive.jonathanrreed.com`, also recorded in `src/data/seo.json`.
 
-The build generates `sitemap-index.xml`. Keep its URL and the domain in `public/robots.txt` aligned with the deployment. Production output excludes the starter component-library routes, and the sitemap excludes component documentation, search and methodology pages.
+The build generates `sitemap-index.xml`. Keep its URL and the domain in `public/robots.txt` aligned with the deployment. Production output excludes the starter component-library routes, and the sitemap excludes component documentation and search pages.
 
 For a new site, replace the metadata, homepage content, author credits, outbound links, preview image at `public/images/outage-image.png`, logo, and favicon. Social platforms may cache older previews after deployment.
 

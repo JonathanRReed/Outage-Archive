@@ -188,7 +188,7 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
         providerSlug: "engineyard",
       },
     ],
-    durationMinutes: 4470,
+    durationMinutes: 5023,
     sources: [
       {
         label:
@@ -198,6 +198,10 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
       {
         label: "The Register: Amazon cloud fell from sky after botched network upgrade",
         url: "https://www.theregister.com/off-prem/2011/04/29/amazon-cloud-fell-from-sky-after-botched-network-upgrade/799135",
+      },
+      {
+        label: "TechCrunch: Amazon EC2 Goes Down, Taking With It Reddit, Foursquare And Quora",
+        url: "https://techcrunch.com/2011/04/21/amazon-ec2-goes-down-taking-with-it-reddit-foursquare-and-quora/",
       },
     ],
   },
@@ -213,12 +217,8 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
     durationMinutes: 169,
     sources: [
       {
-        label: "BGPmon: 'Hijack' by AS4761 - Indosat, a quick report",
-        url: "https://www.bgpmon.net/hijack-by-as4761-indosat-a-quick-report/",
-      },
-      {
-        label: "BGPmon: Hijack event today by Indosat",
-        url: "https://www.bgpmon.net/hijack-event-today-by-indosat/",
+        label: "BGPmon: Hijack event today by Indosat (archived)",
+        url: "https://web.archive.org/web/20200125130230/https://www.bgpmon.net/hijack-event-today-by-indosat/",
       },
     ],
   },
@@ -250,6 +250,10 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
         label:
           "Microsoft Azure Blog — Final Root Cause Analysis: Nov 18 Azure Storage Service Interruption",
         url: "https://azure.microsoft.com/en-us/blog/final-root-cause-analysis-and-improvement-areas-nov-18-azure-storage-service-interruption/",
+      },
+      {
+        label: "Microsoft Azure Blog: Update on Azure Storage Service Interruption",
+        url: "https://azure.microsoft.com/en-us/blog/update-on-azure-storage-service-interruption/",
       },
       {
         label: "Network World — Human error root cause of November Microsoft Azure outage",
@@ -375,7 +379,7 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
         providerSlug: "slack",
       },
     ],
-    durationMinutes: 480,
+    durationMinutes: 560,
     sources: [
       {
         label: "Dyn — Dyn Analysis Summary of Friday October 21 Attack (official, archived)",
@@ -580,7 +584,7 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
       {
         lat: 35.78,
         lng: -78.64,
-        label: "North Carolina (CenturyLink fiber cut)",
+        label: "North Carolina (site of CenturyLink fiber cuts)",
       },
     ],
     affectedServices: [
@@ -612,6 +616,11 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
         label: "Slate: Comcast Xfinity outage caused by cut fiber",
         url: "https://slate.com/technology/2018/06/comcast-internet-nationwide-outage-caused-by-cut-fiber-latest-status-updates.html",
       },
+      {
+        label:
+          "IEEE ComSoc Technology Blog: Comcast Blames Widespread Service Outage on Cut Fiber Lines Owned by CenturyLink & Zayo",
+        url: "https://techblog.comsoc.org/2018/06/29/comcast-blames-widespread-service-outage-on-cut-fiber-lines-owned-by-centurylink-zayo/",
+      },
     ],
   },
   "verizon-route-leak-2019": {
@@ -639,10 +648,6 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
       {
         name: "Linode",
         providerSlug: "linode",
-      },
-      {
-        name: "Google",
-        providerSlug: "google",
       },
     ],
     durationMinutes: 120,
@@ -713,9 +718,6 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
         name: "Snapchat",
       },
       {
-        name: "Spotify",
-      },
-      {
         name: "Discord",
       },
       {
@@ -740,6 +742,15 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
       {
         label: "CNBC: Google services restored after outage",
         url: "https://www.cnbc.com/2019/06/02/google-says-its-looking-into-service-outages-as-cloud-experiences-larger-network-issue.html",
+      },
+      {
+        label: "Engadget: Google cloud outage knocks out Gmail, Discord and Snapchat",
+        url: "https://www.engadget.com/2019/06/02/google-cloud-outage/",
+      },
+      {
+        label:
+          "Fast Company: That major Google outage meant some Nest users couldn't unlock doors or use the AC",
+        url: "https://www.fastcompany.com/90358396/that-major-google-outage-meant-some-nest-users-couldnt-unlock-doors-or-use-the-ac",
       },
     ],
   },
@@ -896,6 +907,14 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
           "BleepingComputer: CenturyLink routing issue led to outages on Hulu, Steam, Discord, more",
         url: "https://www.bleepingcomputer.com/news/technology/centurylink-routing-issue-led-to-outages-on-hulu-steam-discord-more/",
       },
+      {
+        label: "WPXI: Major internet outage: Dozens of websites and apps are down",
+        url: "https://wpxi.com/news/top-stories/major-internet-outage-dozens-websites-apps-are-down/77JUSAOLKREUXGUXV6RIT22OSA",
+      },
+      {
+        label: "Catchpoint: CenturyLink outage 2020",
+        url: "https://www.catchpoint.com/blog/centurylink-outage-2020",
+      },
     ],
   },
   "google-auth-outage-2020": {
@@ -1016,6 +1035,10 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
         label: "NBC News — Fastly blames global internet outage on software bug",
         url: "https://www.nbcnews.com/news/ncna1270100",
       },
+      {
+        label: "TechCrunch: Numerous popular websites are facing an outage",
+        url: "https://techcrunch.com/2021/06/08/numerous-popular-websites-are-facing-an-outage/",
+      },
     ],
   },
   "salesforce-multi-hour-outage": {
@@ -1113,6 +1136,14 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
         label: "ThousandEyes — Akamai Edge DNS Outage Analysis",
         url: "https://www.thousandeyes.com/blog/akamai-edge-dns-outage-analysis",
       },
+      {
+        label: "ABC7 New York: Massive internet outage: FedEx, Delta and McDonald's go down",
+        url: "https://abc7ny.com/internet-outage-akamai-dns-server-service-disruption/10903659/",
+      },
+      {
+        label: "Fortune: Internet outage knocks PSN and major websites offline",
+        url: "https://fortune.com/2021/07/22/internet-outage-psn-website-playstation/",
+      },
     ],
   },
   "akamai-prolexic-outage": {
@@ -1159,6 +1190,10 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
         label:
           "NPR — Airlines, Banks And Other Companies Across The World Hit In Latest Web Outage",
         url: "https://www.npr.org/2021/06/17/1007496797/airlines-banks-and-other-companies-across-the-world-hit-in-latest-web-outage",
+      },
+      {
+        label: "RNZ: Internet outage hits banks, airline, postal service in Australia",
+        url: "https://www.rnz.co.nz/news/world/444977/internet-outage-hits-banks-airline-postal-service-in-australia",
       },
     ],
   },
@@ -1220,12 +1255,12 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
       },
       {
         label:
-          "Data Center Dynamics — Microsoft suffers intermittent Azure outage over DNS resolution issues",
-        url: "https://www.datacenterdynamics.com/en/news/microsoft-suffers-intermittent-azure-outage-over-dns-resolution-issues/",
+          "Windows Central: Here's why Xbox Live, Teams, Office 365, OneDrive, and Bing went down last week",
+        url: "https://www.windowscentral.com/heres-why-xbox-live-teams-office-365-onedrive-and-bing-went-down-last-week",
       },
       {
-        label: "Exoprise — Azure DNS Outage, April 1st 2021",
-        url: "https://www.exoprise.com/2021/04/01/azure-dns-outage-april-1st-2021/",
+        label: "Exoprise — Azure DNS Outage, April 1st 2021 (archived)",
+        url: "https://web.archive.org/web/20210622104015/https://www.exoprise.com/2021/04/01/azure-dns-outage-april-1st-2021/",
       },
     ],
   },
@@ -1298,16 +1333,8 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
         providerSlug: "cloudflare",
       },
       {
-        name: "Netlify",
-        providerSlug: "netlify",
-      },
-      {
         name: "Xero",
         providerSlug: "xero",
-      },
-      {
-        name: "QuickBooks",
-        providerSlug: "intuit",
       },
       {
         name: "Monday.com",
@@ -1318,7 +1345,7 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
         providerSlug: "paloalto",
       },
       {
-        name: "Cisco Umbrella",
+        name: "Cisco",
         providerSlug: "cisco",
       },
       {
@@ -1507,6 +1534,19 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
         label: "Deadline: AWS outage takes Netflix, Disney+ and many sites dark",
         url: "https://deadline.com/2021/12/amazon-web-services-outage-unplugs-netflix-disney-and-many-websites-in-parts-of-u-s-1234886348/",
       },
+      {
+        label:
+          "PBS NewsHour: Major outage hits Amazon Web Services, impacting a wide variety of sites",
+        url: "https://www.pbs.org/newshour/world/major-outage-hits-amazon-web-services-impacting-a-wide-variety-of-sites",
+      },
+      {
+        label: "Fortune: Amazon AWS outage hits Disney+, Alexa, Instacart",
+        url: "https://fortune.com/2021/12/07/amazon-aws-outag-disney-plus-alexa-instacart/",
+      },
+      {
+        label: "Fortune: AWS outage: who was disrupted",
+        url: "https://fortune.com/2021/12/08/aws-outage-amazon-netflix-disruption/",
+      },
     ],
   },
   "roblox-73-hour-outage": {
@@ -1611,6 +1651,10 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
         label: "Wikipedia — 2022 Rogers Communications outage",
         url: "https://en.wikipedia.org/wiki/2022_Rogers_Communications_outage",
       },
+      {
+        label: "Global News: Rogers outage: Toronto-area services affected",
+        url: "https://globalnews.ca/news/8976009/rogers-outage-toronto-area-services-affected/",
+      },
     ],
   },
   "crowdstrike-falcon-global-outage": {
@@ -1677,10 +1721,6 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
         providerSlug: "disney",
       },
       {
-        name: "Delta Air Lines",
-        providerSlug: "delta",
-      },
-      {
         name: "Reddit",
         providerSlug: "reddit",
       },
@@ -1731,6 +1771,11 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
       {
         label: "NBC News — Major AWS outage takes down web services like Snapchat and Ring",
         url: "https://www.nbcnews.com/news/us-news/amazon-web-services-outage-websites-offline-rcna238594",
+      },
+      {
+        label:
+          "Engadget: AWS outage knocked services like Alexa, Snapchat, Fortnite, Venmo and more offline",
+        url: "https://www.engadget.com/big-tech/aws-fell-on-its-face-knocking-many-apps-websites-and-games-offline-142935040.html",
       },
     ],
   },
@@ -2117,6 +2162,10 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
         label: "Dataconomy - Microsoft Blames Azure Front Door For Major Global Disruption",
         url: "https://dataconomy.com/2025/10/30/azure-outage-microsoft-blames-azure-front-door-for-major-global-disruption/",
       },
+      {
+        label: "Alaska Airlines: Statement on Azure network availability issues",
+        url: "https://news.alaskaair.com/on-the-record/alaska-airlines-statement-on-azure-network-availability-issues/",
+      },
     ],
   },
   "github-outage-2025": {
@@ -2129,23 +2178,7 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
         providerSlug: "github",
       },
       {
-        name: "GitHub Actions",
-        providerSlug: "github",
-      },
-      {
-        name: "GitHub Pages",
-        providerSlug: "github",
-      },
-      {
         name: "GitHub Pull Requests",
-        providerSlug: "github",
-      },
-      {
-        name: "GitHub API",
-        providerSlug: "github",
-      },
-      {
-        name: "GitHub Copilot",
         providerSlug: "github",
       },
     ],
@@ -2215,6 +2248,10 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
       {
         label: "ThousandEyes: Cloudflare Outage Analysis: November 18, 2025",
         url: "https://www.thousandeyes.com/blog/cloudflare-outage-analysis-november-18-2025",
+      },
+      {
+        label: "Tom's Guide: Cloudflare outage live: X, ChatGPT and more",
+        url: "https://www.tomsguide.com/news/live/cloudfare-outage-november-2025-x-chatgpt",
       },
     ],
   },
@@ -2355,12 +2392,8 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
         url: "https://www.theregister.com/2026/01/23/microsoft_365_outage/",
       },
       {
-        label: "Windows Central: Microsoft 365 and Outlook back to normal following outage",
-        url: "https://www.windowscentral.com/software-apps/microsoft-365-and-outlook-are-down-to-start-the-work-week-microsoft-confirms-outage",
-      },
-      {
-        label: "TechRepublic: Microsoft 365 admin outage (Feb 2026)",
-        url: "https://www.techrepublic.com/article/news-microsoft-365-admin-outage-feb-2026/",
+        label: "TechRepublic: Microsoft's 8-Hour Outage Leaves Thousands Without Email",
+        url: "https://www.techrepublic.com/article/news-microsoft-january-2026-outage/",
       },
     ],
   },
@@ -2415,10 +2448,6 @@ export const atlasEnrichment: Record<string, Partial<AtlasIncident>> = {
       {
         label: "IT Pro — Cloudflare outage explained: what happened, who was impacted",
         url: "https://www.itpro.com/infrastructure/networking/cloudflare-outage-explained-what-happened-who-was-impacted-and-how-was-it-resolved",
-      },
-      {
-        label: "BleepingComputer — Cloudflare misconfiguration behind recent BGP route leak",
-        url: "https://www.bleepingcomputer.com/news/security/cloudflare-misconfiguration-behind-recent-bgp-route-leak/",
       },
     ],
   },

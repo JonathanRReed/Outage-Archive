@@ -91,6 +91,9 @@ const atlasNarrativeIncidentSlugs = new Set<string>([
   "akamai-dns-outage-2021",
   "facebook-global-blackout",
   "crowdstrike-falcon-global-outage",
+  "aws-us-east-1-control-plane-outage-2021",
+  "hurricane-katrina-telecom-failures",
+  "the-planet-houston-outage",
 ]);
 
 const incidentGroups: AtlasIncidentGroup[] = [
@@ -190,7 +193,7 @@ const rawAtlasIncidents: AtlasIncident[] = [
     category: "Datacenter power",
     severity: "High Severity",
     summary:
-      "A power failure at The Planet's Houston datacenter exposed how fragile backup systems can be when they are tested under real pressure. Thousands of hosted servers went dark and recovery stretched across days.",
+      "An electrical explosion and fire at The Planet's Houston datacenter exposed how fragile backup systems can be when they are tested under real pressure. Thousands of hosted servers went dark and recovery stretched across days.",
     lesson: "Lesson: Backup power is not resilience unless failover actually survives the event.",
     groupKey: "physical",
     homePlacement: null,
@@ -218,7 +221,7 @@ const rawAtlasIncidents: AtlasIncident[] = [
     category: "Route hijack",
     severity: "High Severity",
     summary:
-      "An Indonesian provider briefly announced routes for large portions of the internet, diverting traffic that had nothing to do with it. One operational mistake inside one network distorted global reachability in minutes.",
+      "An Indonesian provider briefly announced routes for large portions of the internet, diverting traffic that had nothing to do with it. One operational mistake inside one network distorted reachability far outside Indonesia.",
     lesson: "Lesson: A local route leak becomes global if upstream trust is too loose.",
     groupKey: "routing",
     homePlacement: null,
@@ -263,7 +266,7 @@ const rawAtlasIncidents: AtlasIncident[] = [
       "Mirai used hacked cameras, routers, DVRs, and other junk devices to hammer Dyn's DNS infrastructure. Twitter, Spotify, GitHub, Reddit, and much of the East Coast web started failing together. What made the day stick was how much of the visible web turned out to sit behind one naming layer.",
     lesson:
       "Lesson: Shared naming layers can fail harder than the applications that depend on them.",
-    duration: "Duration: approximately 8 hours · October 21, 2016",
+    duration: "Duration: approximately 9 hours · October 21, 2016",
     groupKey: "naming",
     homePlacement: "timeline",
     findings: {
@@ -297,7 +300,7 @@ const rawAtlasIncidents: AtlasIncident[] = [
       cause:
         "An authorized engineer ran an established playbook command to take a small number of servers out of the S3 billing subsystem and mistyped one input. The command removed a much larger set, including servers running the index subsystem that tracks where every object lives and the placement subsystem that allocates storage for new objects. Both needed a full restart, and neither had been restarted at that scale in years.",
       blastRadius:
-        "GET, LIST, PUT, and DELETE requests failed across US-EAST-1. Anything leaning on S3 in that region went with it, including new EC2 instance launches, EBS snapshot operations, and Lambda. Slack, Trello, Quora, Giphy, Medium, Coursera, Docker Hub, and Business Insider were among the public casualties. The AWS Service Health Dashboard also ran on S3, so Amazon could not update its own status page while the outage was happening.",
+        "GET, LIST, PUT, and DELETE requests failed across US-EAST-1. Anything leaning on S3 in that region went with it, including new EC2 instance launches, EBS snapshot operations, and Lambda. Slack, Trello, Quora, Giphy, Medium, Coursera, Docker Hub, and Business Insider were among the public casualties. The AWS Service Health Dashboard also ran on S3, so Amazon could not update its own status page for the first two hours.",
       recovery:
         "Restart and safety-check work ran through the morning. GET, LIST, and DELETE came back at 12:26 PM PST once the index subsystem was serving, the index subsystem finished recovering at 1:18 PM PST, and PUT requests returned at 1:54 PM PST when the placement subsystem completed. About four hours and seventeen minutes end to end, with dependent services needing extra time to clear their backlogs.",
       primarySource: {
@@ -353,11 +356,11 @@ const rawAtlasIncidents: AtlasIncident[] = [
     sortDate: "2019-06-24",
     dateLabel: "June 2019",
     year: "2019",
-    title: "Verizon Route Leak Disrupts 15 Percent of Global Internet Traffic",
+    title: "Verizon Route Leak Disrupts 15 Percent of Cloudflare's Global Traffic",
     category: "BGP Route Leak",
     severity: "Critical",
     summary:
-      "A small provider leaked routes it did not own. Verizon accepted them and propagated them. Cloudflare, Facebook, Google, and much more of the network got pulled into the mistake.",
+      "A small company leaked routes it did not own. Verizon accepted them and propagated them. Cloudflare, Facebook, Amazon, and much more of the network got pulled into the mistake.",
     lesson: "Lesson: Upstream filtering has to be real, not assumed.",
     groupKey: "routing",
     homePlacement: "archive",
@@ -371,7 +374,7 @@ const rawAtlasIncidents: AtlasIncident[] = [
     category: "Cloud networking",
     severity: "Critical",
     summary:
-      "A routine change cascaded through Google Cloud's networking systems and led to major traffic loss and degraded access across services. An internal reliability change widened all the way out to public unavailability.",
+      "A routine change cascaded through Google Cloud's networking systems and led to major traffic loss and degraded access across services. An internal maintenance event widened all the way out to public unavailability.",
     lesson:
       "Lesson: Reliability work can become an outage vector when coordination layers fail with it.",
     groupKey: "cloud",
@@ -400,7 +403,7 @@ const rawAtlasIncidents: AtlasIncident[] = [
     category: "Video platform",
     severity: "High Severity",
     summary:
-      "Zoom went down broadly during the stretch when remote work had made video a daily dependency. A platform that still looked optional on paper had already become operationally central.",
+      "Zoom went down for many signed-in users during the stretch when remote work had made video a daily dependency. A platform that still looked optional on paper had already become operationally central.",
     lesson:
       "Lesson: Once a platform becomes routine coordination infrastructure, partial outages stop feeling partial.",
     groupKey: "platform",
@@ -415,7 +418,7 @@ const rawAtlasIncidents: AtlasIncident[] = [
     category: "BGP / ISP",
     severity: "High Severity",
     summary:
-      "A bad Flowspec rule was supposed to block abuse. Instead it blocked BGP itself across one of the internet's largest backbones. Routers crashed, restarted, received the same bad rule, and crashed again. The network started rejecting the information needed to fix the network.",
+      "A bad Flowspec rule was likely meant to block abuse. Instead it blocked BGP itself across one of the internet's largest backbones. BGP sessions dropped, restarted, received the same bad rule, and dropped again. The network started rejecting the information needed to fix the network.",
     lesson:
       "Lesson: Backbone routing failures can damage the recovery path as well as the data path.",
     duration: "Duration: approximately 4.5 hours · August 30, 2020",
@@ -427,7 +430,7 @@ const rawAtlasIncidents: AtlasIncident[] = [
     sortDate: "2020-12-14",
     dateLabel: "December 2020",
     year: "2020",
-    title: "Google Auth Outage Renders All Google Services Inaccessible",
+    title: "Google Auth Outage Renders Signed-In Google Services Inaccessible",
     category: "Authentication Failure",
     severity: "Critical",
     summary:
@@ -445,7 +448,7 @@ const rawAtlasIncidents: AtlasIncident[] = [
     category: "CDN / Edge",
     severity: "Critical",
     summary:
-      "A dormant software bug sat in Fastly's network until a customer pushed a valid configuration change. Within seconds, most of Fastly's global edge started returning errors. News sites, commerce platforms, and government pages disappeared together because the front door was more shared than it looked.",
+      "A dormant software bug sat in Fastly's network until a customer pushed a valid configuration change. Soon after, most of Fastly's global edge started returning errors. News sites, commerce platforms, and government pages disappeared together because the front door was more shared than it looked.",
     lesson: "Lesson: Shared front-door infrastructure fails at the scale of its customer base.",
     duration: "Duration: approximately 1 hour · June 8, 2021",
     groupKey: "front_door",
@@ -488,7 +491,7 @@ const rawAtlasIncidents: AtlasIncident[] = [
     category: "DDoS mitigation",
     severity: "High Severity",
     summary:
-      "A platform designed to preserve availability became the source of unavailability instead. Customers depending on Prolexic lost service because the defensive layer itself failed under load.",
+      "A platform designed to preserve availability became the source of unavailability instead. Customers depending on Prolexic lost service because the defensive layer itself hit a routing-table limit.",
     lesson: "Lesson: Shared protection systems become shared failure systems when they break.",
     groupKey: "front_door",
     homePlacement: null,
@@ -517,7 +520,7 @@ const rawAtlasIncidents: AtlasIncident[] = [
     category: "BGP / Platform",
     severity: "Critical",
     summary:
-      "One backbone maintenance change withdrew Meta's BGP routes. Facebook, Instagram, WhatsApp, and Messenger vanished at the same time. The harder part came next. The same failure also cut engineers off from some of the internal systems needed to fix it, which turned an outage into a recovery trap.",
+      "One backbone maintenance command cut Meta's backbone, and its DNS servers withdrew their BGP routes. Facebook, Instagram, WhatsApp, and Messenger vanished at the same time. The harder part came next. The same failure also cut engineers off from some of the internal systems needed to fix it, which turned an outage into a recovery trap.",
     lesson: "Lesson: Platform concentration turns routing failures into public-life failures.",
     duration: "Duration: approximately 6 hours · October 4, 2021",
     groupKey: "routing",
@@ -544,7 +547,7 @@ const rawAtlasIncidents: AtlasIncident[] = [
     category: "PKI expiration",
     severity: "High Severity",
     summary:
-      "The expiration of DST Root CA X3 caused compatibility failures on older Android devices and legacy clients that still anchored trust there. Modern infrastructure stayed up while part of the user base lost the ability to connect cleanly.",
+      "The expiration of DST Root CA X3 caused compatibility failures on older devices, OpenSSL builds, and legacy clients that still anchored trust there. Modern infrastructure stayed up while part of the user base lost the ability to connect cleanly.",
     lesson: "Lesson: Client compatibility can turn a certificate event into a real outage.",
     groupKey: "naming",
     homePlacement: null,
@@ -639,7 +642,7 @@ const rawAtlasIncidents: AtlasIncident[] = [
     homePlacement: "timeline",
     findings: {
       cause:
-        "CrowdStrike published a Rapid Response Content update, Channel File 291, at 04:09 UTC. The sensor's Content Interpreter expected 20 input fields and the new template instance supplied 21. A missing runtime array bounds check turned that mismatch into an out-of-bounds memory read inside a kernel-level driver, which crashed Windows outright. A logic error in the Content Validator let the file ship in the first place.",
+        "CrowdStrike published a Rapid Response Content update, Channel File 291, at 04:09 UTC. The new template type defined 21 input fields, but the sensor supplied only 20 values. A missing runtime array bounds check turned that mismatch into an out-of-bounds memory read inside a kernel-level driver, which crashed Windows outright. A logic error in the Content Validator let the file ship in the first place.",
       blastRadius:
         "Roughly 8.5 million Windows devices crashed into boot loops. Delta, United, and American cancelled or delayed flights. Hospitals fell back to paper. Banks, broadcasters, retailers, and airports lost systems in the same window, because the same sensor was running at kernel level on all of them.",
       recovery:
@@ -659,7 +662,7 @@ const rawAtlasIncidents: AtlasIncident[] = [
     category: "Cloud / DNS",
     severity: "Critical",
     summary:
-      "DNS resolution for DynamoDB failed in us-east-1. Disney+, Delta, Reddit, Robinhood, Roblox, and many other services went dark. The data was still there. The names stopped resolving. A naming failure overruled the resilience of the underlying system.",
+      "DNS resolution for DynamoDB failed in us-east-1. Disney+, Snapchat, Reddit, Robinhood, Roblox, and many other services went dark. The data was still there. The names stopped resolving. A naming failure overruled the resilience of the underlying system.",
     lesson: "Lesson: A naming failure can overrule a healthy underlying service.",
     duration: "Duration: approximately 15 hours · October 20, 2025",
     groupKey: "naming",
@@ -668,7 +671,7 @@ const rawAtlasIncidents: AtlasIncident[] = [
       cause:
         "DynamoDB manages its endpoint DNS with two automated pieces: a DNS Planner that writes plans and DNS Enactors that apply them in each Availability Zone. One Enactor stalled partway through an older plan. A second Enactor applied a newer plan and started cleanup. The stalled Enactor then finished and overwrote the newer plan with its stale one, and cleanup deleted that plan as obsolete. The delete removed every IP address for the regional DynamoDB endpoint and left the system unable to repair itself without manual work.",
       blastRadius:
-        "The regional DynamoDB endpoint in us-east-1 stopped resolving, and everything that stores state or authenticates through it followed. EC2 instance launches, Network Load Balancer, Lambda, ECS, EKS, Fargate, STS, IAM, and Redshift were all affected. In public, Disney+, Delta, Reddit, Robinhood, Roblox, Snapchat, Venmo, Coinbase, Ring, Fortnite, and Duolingo went down together.",
+        "The regional DynamoDB endpoint in us-east-1 stopped resolving, and everything that stores state or authenticates through it followed. EC2 instance launches, Network Load Balancer, Lambda, ECS, EKS, Fargate, STS, IAM, and Redshift were all affected. In public, Disney+, Reddit, Robinhood, Roblox, Snapchat, Venmo, Coinbase, Ring, Fortnite, and Duolingo went down together.",
       recovery:
         "Engineers restored the DNS records by hand at 2:25 AM PDT and customer connectivity to DynamoDB came back at 2:40 AM. The dependent services took far longer. EC2 leases were re-established at 5:28 AM, network propagation normalized at 10:36 AM, EC2 fully recovered at 1:50 PM, and the last services cleared at 2:20 PM on October 20. About fifteen hours from first impact to full recovery.",
       primarySource: {
@@ -761,7 +764,7 @@ const rawAtlasIncidents: AtlasIncident[] = [
     category: "Regional cloud networking",
     severity: "High Severity",
     summary:
-      "Traffic loss in Google Cloud's us-east4 region took down applications that never looked regional. A lot of services quietly share the same cloud locality, and a networking fault there reaches all of them.",
+      "Packet loss in one zone of Google Cloud's us-east4 region disrupted applications that never looked regional. A lot of services quietly share the same cloud locality, and a networking fault there reaches all of them.",
     lesson:
       "Lesson: Regional concentration stays dangerous even when the failure looks narrower than a full cloud outage.",
     groupKey: "cloud",
@@ -776,21 +779,21 @@ const rawAtlasIncidents: AtlasIncident[] = [
     category: "Mobile carrier outage",
     severity: "Critical",
     summary:
-      "A major Verizon mobile outage cut voice and data service for customers across the country. Logins and payments went with it, because those flows all assume the phone can still reach the network.",
+      "A major Verizon mobile outage cut voice service and disrupted data for customers across the country.",
     lesson: "Lesson: Telecom outages still behave like public-infrastructure outages.",
     groupKey: "physical",
     homePlacement: null,
   },
   {
     slug: "att-tmobile-verizon-roaming-outage-2024",
-    sortDate: "2024-06-26",
+    sortDate: "2024-06-27",
     dateLabel: "June 2024",
     year: "2024",
     title: "AT&T / T-Mobile / Verizon Roaming Outage",
     category: "Third-party roaming dependency",
     severity: "Critical",
     summary:
-      "A shared roaming dependency disrupted multiple major U.S. carriers at once, making the outage notable less for any one brand than for the hidden third-party relationship that linked them together.",
+      "A shared roaming dependency disrupted international roaming for multiple major U.S. carriers at once, making the outage notable less for any one brand than for the hidden third-party relationship that linked them together.",
     lesson:
       "Lesson: Third-party telecom dependencies can quietly create shared-fate outages across competing carriers.",
     groupKey: "platform",
@@ -828,9 +831,9 @@ const rawAtlasIncidents: AtlasIncident[] = [
   },
   {
     slug: "github-outage-2025",
-    sortDate: "2025-04-01",
-    dateLabel: "2025",
-    year: "2025",
+    sortDate: "2026-04-23",
+    dateLabel: "April 2026",
+    year: "2026",
     title: "GitHub Outage",
     category: "Developer platform outage",
     severity: "High Severity",
@@ -895,7 +898,7 @@ const rawAtlasIncidents: AtlasIncident[] = [
     category: "Enterprise suite outage",
     severity: "Critical",
     summary:
-      "A long Microsoft 365 outage stopped office coordination, messaging, documents, and identity at the same time, because for many organizations all four now sit inside one dependency.",
+      "A long Microsoft 365 outage stopped office coordination, messaging, documents, and security tools at the same time, because for many organizations all four now sit inside one dependency.",
     lesson:
       "Lesson: Enterprise software suites fail like infrastructure once work is routed through them continuously.",
     groupKey: "cloud",
@@ -910,7 +913,7 @@ const rawAtlasIncidents: AtlasIncident[] = [
     category: "BGP / address announcement failure",
     severity: "Critical",
     summary:
-      "A large-scale Cloudflare routing incident tied to BYOIP handling showed how reachability can still disappear at internet scale when address announcement logic goes wrong at a major provider edge.",
+      "A large-scale Cloudflare routing incident tied to BYOIP handling showed how reachability can still disappear for whole customer networks when address announcement logic goes wrong at a major provider edge.",
     lesson:
       "Lesson: Address-advertisement mistakes at large edges become public outages immediately.",
     groupKey: "routing",
