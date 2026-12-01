@@ -46,13 +46,13 @@
     "@cloudcannon/editable-regions": "^0.0.12",
     "@justinribeiro/lite-youtube": "^1.9.0",
     "@types/js-yaml": "^4.0.9",
-    "astro": "^7.3.8",
+    "astro": "^7.4.7",
     "astro-icon": "^1.2.0",
     "astro-seo": "^1.1.0",
     "embla-carousel": "^8.6.0",
     "embla-carousel-auto-scroll": "^8.6.0",
     "embla-carousel-autoplay": "^8.6.0",
-    "glob": "^13.0.6",
+    "glob": "^13.0.7",
     "js-beautify": "^1.15.4",
     "js-yaml": "^4.3.2",
     "jszip": "^3.10.1",
@@ -66,8 +66,8 @@
   },
   "devDependencies": {
     "@types/markdown-it": "^14.1.2",
-    "@typescript-eslint/eslint-plugin": "^8.60.1",
-    "@typescript-eslint/parser": "^8.60.1",
+    "@typescript-eslint/eslint-plugin": "^8.73.0",
+    "@typescript-eslint/parser": "^8.73.0",
     "eslint": "^9.39.4",
     "eslint-plugin-astro": "^1.7.0",
     "eslint-plugin-jsonc": "^3.2.0",
@@ -93,7 +93,18 @@
   },
   "overrides": {
     "yaml": "^2.8.3",
-    "brace-expansion": "^2.1.7",
+    "minimatch@3": {
+      "brace-expansion": "^1.1.21"
+    },
+    "glob@>=10 <14": {
+      ".": "$glob",
+      "minimatch": "^11.0.1"
+    },
+    "js-beautify": {
+      "editorconfig": {
+        "minimatch": "^11.0.1"
+      }
+    },
     "sharp": "$sharp",
     "fast-uri": "3.1.9",
     "undici": "8.12.2"
