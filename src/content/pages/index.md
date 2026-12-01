@@ -37,13 +37,13 @@ pageSections:
         label: Devices in largest incident
         note: CrowdStrike Falcon, July 2024
       - number: $47B
-        label: Market cap lost in single outage
+        label: Market cap lost on outage day
         note: Facebook/Meta, October 2021
       - number: 26h
         label: Rogers Canada nationwide outage
         note: 12 million users offline, including 911 · 2022
       - number: BGP
-        label: Dominant failure class
+        label: Recurring failure class
         note: Border Gateway Protocol misconfig
 
   - _component: atlas/outage-timeline
@@ -64,7 +64,7 @@ pageSections:
           and much of the East Coast web started failing together. What made the
           day stick was how much of the visible web turned out to sit behind one
           naming layer.
-        duration: "Duration: approximately 8 hours \xB7 October 21, 2016"
+        duration: "Duration: approximately 9 hours \xB7 October 21, 2016"
       - year: '2017'
         title: AWS S3 US-East-1 Outage
         dek: "Amazon Web Services \xB7 Northern Virginia Region"
@@ -83,11 +83,11 @@ pageSections:
         severity: High Severity
         category: BGP / ISP
         body: >-
-          A bad Flowspec rule was supposed to block abuse. Instead it blocked
-          BGP itself across one of the internet's largest backbones. Routers
-          crashed, restarted, received the same bad rule, and crashed again.
-          The network started rejecting the information needed to fix the
-          network.
+          A bad Flowspec rule was likely meant to block abuse. Instead it
+          blocked BGP itself across one of the internet's largest backbones.
+          BGP sessions dropped, restarted, received the same bad rule, and
+          dropped again. The network started rejecting the information needed
+          to fix the network.
         duration: "Duration: approximately 4.5 hours \xB7 August 30, 2020"
       - year: '2021'
         title: Fastly Global Content Delivery Outage
@@ -96,7 +96,7 @@ pageSections:
         category: CDN / Edge
         body: >-
           A dormant software bug sat in Fastly's network until a customer pushed
-          a valid configuration change. Within seconds, most of Fastly's global
+          a valid configuration change. Soon after, most of Fastly's global
           edge started returning errors. News sites, commerce platforms, and
           government pages disappeared together because the front door was more
           shared than it looked.
@@ -107,11 +107,11 @@ pageSections:
         severity: Critical
         category: BGP / Platform
         body: >-
-          One backbone maintenance change withdrew Meta's BGP routes. Facebook,
-          Instagram, WhatsApp, and Messenger vanished at the same time. The
-          harder part came next. The same failure also cut engineers off from
-          some of the internal systems needed to fix it, which turned an outage
-          into a recovery trap.
+          One backbone maintenance command cut Meta's backbone, and its DNS
+          servers withdrew their BGP routes. Facebook, Instagram, WhatsApp, and
+          Messenger vanished at the same time. The harder part came next. The
+          same failure also cut engineers off from some of the internal systems
+          needed to fix it, which turned an outage into a recovery trap.
         duration: "Duration: approximately 6 hours \xB7 October 4, 2021"
       - year: '2024'
         title: CrowdStrike Falcon Global Outage
@@ -131,7 +131,7 @@ pageSections:
         severity: Critical
         category: Cloud / DNS
         body: >-
-          DNS resolution for DynamoDB failed in us-east-1. Disney+, Delta,
+          DNS resolution for DynamoDB failed in us-east-1. Disney+, Snapchat,
           Reddit, Robinhood, Roblox, and many other services went dark. The
           data was still there. The names stopped resolving. A naming failure
           overruled the resilience of the underlying system.
@@ -161,15 +161,15 @@ pageSections:
         lesson: 'Lesson: Single-region comfort disappears during a real outage.'
       - date: June 2019
         category: BGP Route Leak
-        headline: Verizon Route Leak Disrupts 15 Percent of Global Internet Traffic
+        headline: Verizon Route Leak Disrupts 15 Percent of Cloudflare's Global Traffic
         body: >-
-          A small provider leaked routes it did not own. Verizon accepted them
-          and propagated them. Cloudflare, Facebook, Google, and much more of
+          A small company leaked routes it did not own. Verizon accepted them
+          and propagated them. Cloudflare, Facebook, Amazon, and much more of
           the network got pulled into the mistake.
         lesson: 'Lesson: Upstream filtering has to be real, not assumed.'
       - date: December 2020
         category: Authentication Failure
-        headline: Google Auth Outage Renders All Google Services Inaccessible
+        headline: Google Auth Outage Renders Signed-In Google Services Inaccessible
         body: >-
           A quota enforcement mistake during an auth migration knocked out
           Gmail, YouTube, Drive, and everything else tied to the same gate.
@@ -211,9 +211,8 @@ pageSections:
           every user at the same moment.
         triggers: >-
           <strong>Common triggers:</strong> Volumetric DDoS attacks against
-          resolvers, software defects in DNS server applications activated by
-          configuration changes, quota enforcement errors in cloud DNS
-          infrastructure.
+          DNS providers, software defects in DNS server applications activated
+          by configuration changes, race conditions in cloud DNS automation.
         examples:
           - Dyn DDoS 2016
           - Akamai DNS 2021

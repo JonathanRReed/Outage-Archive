@@ -72,8 +72,8 @@ pageSections:
     leftTitle2: Handling Disputed Details
     leftBody2: >-
       <p>When authoritative sources conflict, this atlas uses the most
-      conservative figure and notes the dispute. Financial loss numbers are used
-      as scale markers, not as precise accounting.</p>
+      conservative figure. Financial loss numbers are used as scale markers, not
+      as precise accounting.</p>
     rightTitle: Source Hierarchy
     rightItems:
       - Company postmortems and official incident reports
@@ -86,7 +86,7 @@ pageSections:
       - 50 incidents selected for version 1 of the atlas
       - 7 featured incidents on the homepage timeline
       - Homepage carries the selected narrative; the timeline and archives carry the full coverage
-      - 'Temporal scope: 1997 through March 2026'
+      - 'Temporal scope: 1997 through April 2026'
       - 'Geographic focus: incidents with significant U.S. user impact prioritized'
       - 'No real-time monitoring component; this is a historical record'
   - _component: atlas/atlas-footer
@@ -96,7 +96,7 @@ pageSections:
       - bold: Method
         text: 'Selection rules and source hierarchy live on this page'
       - bold: Scope
-        text: '1997 through March 2026, U.S. impact prioritized'
+        text: '1997 through April 2026, U.S. impact prioritized'
       - bold: Static
         text: 'A historical record, not a live monitor'
     editionText: 'About Edition<br />Project, creator, and methodology record'
