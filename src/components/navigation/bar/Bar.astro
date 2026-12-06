@@ -20,7 +20,6 @@ function hasCurrentChild(item) {
   return Boolean(item.children?.some((child) => hasCurrentChild(child)));
 }
 
-// Helper function to create navigation item data
 function createNavItemData(item, level, parentGroupId) {
   const hasChildren = Boolean(item.children?.length);
 

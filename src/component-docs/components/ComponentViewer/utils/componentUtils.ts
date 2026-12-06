@@ -5,6 +5,5 @@ export function getComponentDisplayName(componentPath: string): string {
   const parts = componentPath.split("/");
   const lastPart = parts[parts.length - 1];
 
-  // Convert kebab-case to PascalCase
   return toPascalCase(lastPart);
 }

@@ -38,7 +38,6 @@ export default [
     },
   },
 
-  // TypeScript files
   {
     files: ["**/*.ts", "**/*.tsx"],
     languageOptions: {
@@ -67,7 +66,6 @@ export default [
     },
   },
 
-  // JSX/TSX files
   {
     files: ["**/*.jsx", "**/*.tsx"],
     plugins: {
@@ -78,7 +76,6 @@ export default [
     },
   },
 
-  // Astro files
   {
     files: ["**/*.astro"],
     plugins: {
@@ -94,7 +91,6 @@ export default [
     },
     rules: {
       ...eslintPluginAstro.configs.recommended.rules,
-      // Astro-specific rules
       "astro/no-conflict-set-directives": "error",
       "astro/no-unused-define-vars-in-style": "error",
       "astro/no-unused-css-selector": "off",
@@ -111,7 +107,6 @@ export default [
     },
   },
 
-  // JSON files
   {
     files: ["**/*.json", "**/*.jsonc"],
     languageOptions: {
@@ -126,7 +121,6 @@ export default [
     },
   },
 
-  // Enforce the order of keys in config YAML files
   {
     files: ["**/*.config.yml", "**/*.config.yaml"],
     languageOptions: {
@@ -169,15 +163,15 @@ export default [
             "max_items_message",
             "unique_on",
             "unique_on_message",
-          ], // Common preview options keys
+          ],
         },
         {
           pathPattern: "^_inputs\\..*\\.options.preview$",
-          order: ["icon", "text", "subtext", "image", "gallery"], // Preview options keys
+          order: ["icon", "text", "subtext", "image", "gallery"],
         },
         {
           pathPattern: "^_inputs\\..*\\.options.preview.gallery$",
-          order: ["text", "icon", "icon_color", "icon_background_color", "image", "fit"], // Gallery preview options keys
+          order: ["text", "icon", "icon_color", "icon_background_color", "image", "fit"],
         },
       ],
       "yml/quotes": ["error", { prefer: "double", avoidEscape: false }],
@@ -187,7 +181,6 @@ export default [
     },
   },
 
-  // Global ignores
   {
     ignores: [
       "node_modules/**",

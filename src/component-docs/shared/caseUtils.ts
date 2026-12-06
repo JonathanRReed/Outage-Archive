@@ -1,4 +1,3 @@
-/** Convert PascalCase name to kebab-case. */
 export function toKebabCase(name: string): string {
   return name.replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase();
 }
@@ -11,7 +10,6 @@ export function pascalToKebab(name: string): string {
     .replace(/^-/, "");
 }
 
-/** Convert kebab-case name to PascalCase. */
 export function toPascalCase(name: string): string {
   return name
     .split("-")

@@ -13,7 +13,6 @@ for (const [path, module] of Object.entries(componentModules)) {
     const filename = parts[parts.length - 1];
     const parentFolder = parts.length > 1 ? parts[parts.length - 2] : null;
 
-    // Convert PascalCase filename to kebab-case
     const kebabFilename = pascalToKebab(filename);
     const kebabParent = parentFolder ? pascalToKebab(parentFolder) : null;
 

@@ -201,7 +201,6 @@ function initializeComponentViewers() {
   });
 }
 
-// Copy code functionality
 let copyCodeHandlerBound = false;
 
 function initializeCopyCode() {

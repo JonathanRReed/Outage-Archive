@@ -12,12 +12,10 @@ const {
 // Generate a unique ID for this navigation instance to scope radio buttons
 const navInstanceId = crypto.randomUUID();
 
-// Helper function to check if item is current page
 function isCurrentPage(item) {
   return item.path && Astro.url.pathname === item.path;
 }
 
-// Helper function to check if any child is current page (recursive)
 function hasCurrentChild(item) {
   if (isCurrentPage(item)) return true;
   if (item.children && item.children.length > 0) {

@@ -76,7 +76,6 @@ const services = (inc: AtlasIncident) =>
     .slice(0, 5)
     .join(" · ");
 
-// --- Reach / area of effect ---
 type Reach = { score: number; text: string };
 function reachOf(inc: AtlasIncident): Reach {
   const svc = inc.affectedServices?.length ?? 0;

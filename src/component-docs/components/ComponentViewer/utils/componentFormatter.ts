@@ -151,7 +151,6 @@ export function formatComponentWithSlots(
 ${nestedContent}
 ${indent}</${componentName}>`;
   } else if (block.formBlocks) {
-    // Handle formBlocks as slot content - render as Form with child components
     const formAction = block.formAction || "./";
     const formBlocksArray = Array.isArray(block.formBlocks) ? block.formBlocks : [block.formBlocks];
     const FormComponentName = getComponentDisplayName("building-blocks/forms/form");
@@ -224,7 +223,6 @@ ${indent}  </Fragment>`
     }
 ${indent}</${componentName}>`;
   } else if (items && componentPath.includes("list")) {
-    // Handle list items as slot content
     const itemsArray = Array.isArray(items) ? items : [items];
     const isDefinitionList = componentPath.includes("definition-list");
     const itemComponentName = isDefinitionList ? "DefinitionListItem" : "ListItem";
@@ -235,11 +233,11 @@ ${indent}</${componentName}>`;
 
         delete itemProps.text; // Remove text from props since it goes in the slot
         if (isDefinitionList) {
-          delete itemProps.title; // Remove title from props for definition lists
+          delete itemProps.title;
         }
 
         const itemPropsString = Object.entries(itemProps)
-          .sort(([a], [b]) => a.localeCompare(b)) // Sort attributes alphabetically
+          .sort(([a], [b]) => a.localeCompare(b))
           .map(([key, value]) => {
             if (typeof value === "string") {
               return `${key}="${value}"`;
@@ -262,7 +260,6 @@ ${indent}</${componentName}>`;
           : "";
 
         if (isDefinitionList) {
-          // For definition lists, use title prop and text in slot
           const titleProp = item.title ? ` title="${item.title}"` : "";
 
           return `${indent}  <${itemComponentName}${titleProp}${itemPropsString ? ` ${itemPropsString}` : ""}>${itemText}</${itemComponentName}>`;
@@ -276,7 +273,6 @@ ${indent}</${componentName}>`;
 ${itemsContent}
 ${indent}</${componentName}>`;
   } else if (items && componentPath.includes("grid")) {
-    // Handle grid items as slot content
     const itemsArray = Array.isArray(items) ? items : [items];
     const itemComponentName = "GridItem";
 
@@ -287,7 +283,7 @@ ${indent}</${componentName}>`;
         delete itemProps.contentSections; // Remove contentSections from props since it goes in the slot
 
         const itemPropsString = Object.entries(itemProps)
-          .sort(([a], [b]) => a.localeCompare(b)) // Sort attributes alphabetically
+          .sort(([a], [b]) => a.localeCompare(b))
           .map(([key, value]) => {
             if (typeof value === "string") {
               return `${key}="${value}"`;
@@ -324,7 +320,6 @@ ${indent}  </${itemComponentName}>`;
 ${itemsContent}
 ${indent}</${componentName}>`;
   } else if (items && componentPath.includes("accordion")) {
-    // Handle accordion items as slot content
     const itemsArray = Array.isArray(items) ? items : [items];
     const itemComponentName = "AccordionItem";
 
@@ -335,7 +330,7 @@ ${indent}</${componentName}>`;
         delete itemProps.contentSections; // Remove contentSections from props since it goes in the slot
 
         const itemPropsString = Object.entries(itemProps)
-          .sort(([a], [b]) => a.localeCompare(b)) // Sort attributes alphabetically
+          .sort(([a], [b]) => a.localeCompare(b))
           .map(([key, value]) => {
             if (typeof value === "string") {
               return `${key}="${value}"`;
@@ -372,7 +367,6 @@ ${indent}  </${itemComponentName}>`;
 ${itemsContent}
 ${indent}</${componentName}>`;
   } else if (items && componentPath.includes("content-selector")) {
-    // Handle content selector items as slot content
     const itemsArray = Array.isArray(items) ? items : [items];
     const itemComponentName = "ContentSelectorPanel";
     const containerProps = { ...props };
@@ -448,7 +442,6 @@ ${indent}  </${itemComponentName}>`;
 ${itemsContent}
 ${indent}</${componentName}>`;
   } else if (block.slides && componentPath.includes("carousel")) {
-    // Handle carousel slides as slot content
     const slidesArray = Array.isArray(block.slides) ? block.slides : [block.slides];
     const slideComponentName = "CarouselSlide";
 
@@ -459,7 +452,7 @@ ${indent}</${componentName}>`;
         delete slideProps.contentSections; // Remove contentSections from props since it goes in the slot
 
         const slidePropsString = Object.entries(slideProps)
-          .sort(([a], [b]) => a.localeCompare(b)) // Sort attributes alphabetically
+          .sort(([a], [b]) => a.localeCompare(b))
           .map(([key, value]) => {
             if (typeof value === "string") {
               return `${key}="${value}"`;
@@ -491,7 +484,6 @@ ${indent}  </${slideComponentName}>`;
 ${slidesContent}
 ${indent}</${componentName}>`;
   } else if (block.options && componentPath.includes("select")) {
-    // Handle select options as slot content
     const optionsArray = Array.isArray(block.options) ? block.options : [block.options];
     const optionComponentName = "SelectOption";
 
@@ -500,7 +492,7 @@ ${indent}</${componentName}>`;
         const optionProps = { ...option };
 
         const optionPropsString = Object.entries(optionProps)
-          .sort(([a], [b]) => a.localeCompare(b)) // Sort attributes alphabetically
+          .sort(([a], [b]) => a.localeCompare(b))
           .map(([key, value]) => {
             if (typeof value === "string") {
               return `${key}="${value}"`;
@@ -534,7 +526,6 @@ ${indent}</${componentName}>`;
       componentPath.includes("button") ||
       componentPath.includes("submit")
     ) {
-      // For text component, use full markdown render
       if (
         componentPath.includes("text") &&
         !componentPath.includes("heading") &&
@@ -542,7 +533,6 @@ ${indent}</${componentName}>`;
       ) {
         htmlContent = new MarkdownIt().render(textContent).trim();
       } else {
-        // For simple-text and other text components, use inline markdown
         htmlContent = new MarkdownIt({ html: true }).renderInline(textContent).trim();
       }
     }
@@ -572,7 +562,6 @@ ${indent}</${componentName}>`;
         indent_empty_lines: false,
       });
 
-      // Add proper indentation to each line
       const indentedLines = formattedHtml
         .split("\n")
         .map((line) => `${indent}  ${line}`)
@@ -587,7 +576,6 @@ ${indent}  ${htmlContent}
 ${indent}</${componentName}>`;
     }
   } else {
-    // Handle multi-line props formatting
     if (propsString && propsString.includes("\n")) {
       return `${indent}<${componentName}\n${propsString}\n${indent}/>`;
     } else {

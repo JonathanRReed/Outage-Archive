@@ -67,7 +67,6 @@ export default defineConfig({
         if (sitemapExcludedPaths.has(new URL(page).pathname)) {
           return false;
         }
-        // Always exclude component library from sitemap if disabled
         if (process.env.DISABLE_COMPONENT_LIBRARY === "true") {
           return !page.includes("/component-docs");
         }
