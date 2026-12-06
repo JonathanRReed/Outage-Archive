@@ -20,7 +20,7 @@ Open `http://localhost:4321`.
 | `npm run preview`            | Preview the build                                  |
 | `npm run check`              | Run JavaScript, CSS, YAML and formatting checks    |
 | `npm run check:fix`          | Apply available lint and formatting fixes          |
-| `npm test`                   | Check the image pipeline and maintenance contracts |
+| `npm test`                   | Check image decoder pins and maintenance contracts |
 | `npm run test:rendering`     | Build Markdown, MDX, named-slot and prop fixtures  |
 | `npm run test:production`    | Inspect the existing production build in `dist/`   |
 | `npm run test:library`       | Build and test the component library               |
