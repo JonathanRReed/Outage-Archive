@@ -3,7 +3,6 @@ import LibraryLayout from "@component-docs/layouts/LibraryLayout.astro";
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
-  // Skip component docs routes if DISABLE_COMPONENT_LIBRARY is set
   if (process.env.DISABLE_COMPONENT_LIBRARY === "true") {
     return [];
   }

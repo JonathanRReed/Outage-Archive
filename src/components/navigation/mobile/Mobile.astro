@@ -16,18 +16,15 @@ const {
 const toggleId = `mobile-toggle-${crypto.randomUUID()}`;
 const navInstanceId = crypto.randomUUID();
 
-// Check if item is current page
 function isCurrentPage(item) {
   return Boolean(item.path && Astro.url.pathname === item.path);
 }
 
-// Check if any child is current page (recursive)
 function hasCurrentChild(item) {
   if (isCurrentPage(item)) return true;
   return Boolean(item.children?.some((child) => hasCurrentChild(child)));
 }
 
-// Create navigation item data
 function createNavItemData(item, level, parentGroupId) {
   const hasChildren = Boolean(item.children?.length);
 
